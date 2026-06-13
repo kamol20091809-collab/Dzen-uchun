@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAT Practice — Exam-Style Questions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">SAT</span>
+      <span class="brand-text">Practice Lab</span>
+    </div>
+    <div class="topbar-right">
+      <span id="streakBadge" class="badge hidden">🔥 <span id="streakCount">0</span></span>
+      <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ HOME / SETUP ============ -->
+    <section id="homeScreen" class="screen active">
+      <h1 class="hero-title">Practice the SAT the right way</h1>
+      <p class="hero-sub">Official exam-style questions for the Digital SAT. Pick a section, set your timer, and track your score.</p>
+
+      <div class="setup-card">
+        <h2>Build your practice set</h2>
+
+        <div class="field">
+          <label>Section</label>
+          <div class="chip-row" id="sectionChips">
+            <button class="chip active" data-section="all">All</button>
+            <button class="chip" data-section="math">Math</button>
+            <button class="chip" data-section="reading-writing">Reading &amp; Writing</button>
+            <button class="chip" data-section="vocab">Vocabulary</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Difficulty</label>
+          <div class="chip-row" id="difficultyChips">
+            <button class="chip active" data-difficulty="all">All</button>
+            <button class="chip" data-difficulty="easy">Easy</button>
+            <button class="chip" data-difficulty="medium">Medium</button>
+            <button class="chip" data-difficulty="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="numQuestions">Number of questions: <strong id="numQuestionsLabel">10</strong></label>
+          <input type="range" id="numQuestions" min="5" max="30" step="1" value="10" />
+        </div>
+
+        <div class="field toggle-field">
+          <label for="timerToggle">Timed mode</label>
+          <label class="switch">
+            <input type="checkbox" id="timerToggle" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="field" id="timeField">
+          <label for="minutesPerSet">Total time (minutes): <strong id="minutesLabel">15</strong></label>
+          <input type="range" id="minutesPerSet" min="5" max="60" step="5" value="15" />
+        </div>
+
+        <button id="startBtn" class="primary-btn">Start practice →</button>
+        <p class="bank-note" id="bankNote"></p>
+      </div>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="quizScreen" class="screen">
+      <div class="quiz-header">
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <span id="progressText" class="progress-text">1 / 10</span>
+        </div>
+        <div id="timerDisplay" class="timer">15:00</div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="q-meta">
+          <span id="qSection" class="tag">Math</span>
+          <span id="qDifficulty" class="tag tag-soft">Medium</span>
+        </div>
+        <div id="passage" class="passage hidden"></div>
+        <p id="questionText" class="question-text"></p>
+        <div id="options" class="options"></div>
+
+        <div id="explanationBox" class="explanation hidden">
+          <strong>Explanation</strong>
+          <p id="explanationText"></p>
+        </div>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="prevBtn" class="ghost-btn">← Previous</button>
+        <button id="flagBtn" class="ghost-btn">⚑ Flag</button>
+        <button id="checkBtn" class="secondary-btn">Check answer</button>
+        <button id="nextBtn" class="primary-btn">Next →</button>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <h2>Your results</h2>
+        <div class="score-ring" id="scoreRing">
+          <span id="scorePercent">0%</span>
+        </div>
+        <p id="scoreSummary" class="score-summary"></p>
+        <div class="result-stats" id="resultStats"></div>
+
+        <h3>Review</h3>
+        <div id="reviewList" class="review-list"></div>
+
+        <div class="result-actions">
+          <button id="retryBtn" class="secondary-btn">Retry same set</button>
+          <button id="homeBtn" class="primary-btn">New practice set</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Practice questions written in the official Digital SAT style for study purposes. Not affiliated with or endorsed by the College Board.</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="vocab.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
